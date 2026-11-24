@@ -1,0 +1,131 @@
+# Politicle: project spec and memory
+
+Read this file before every change or prompt in this folder. When a decision changes, update the relevant section and add a line to the decision log at the bottom.
+
+Last updated: 2026-11-24 (template scaffold)
+
+## Concept
+
+- Daily politics quiz website modeled on Krillion (krillion.io): open prompts with several valid answers, scored by rarity
+- 5 prompts per day, the same puzzle for every player
+- No time limit. A hint unlocks after 90 seconds per prompt.
+- Mostly modern politics, plus occasional history (past governments, ideologies, coups)
+- Domain: Politicle.io (availability not yet confirmed at a registrar)
+- Status: portfolio project, published on the web, possible business later
+- Team: two people working asynchronously on two computers. Both build the site and share content review.
+
+## Game rules
+
+- Daily reset at each player's local midnight. Puzzles are keyed by puzzle number.
+- Every prompt is multi-answer
+- 3 lives per prompt. Each wrong guess costs one life.
+- The first correct answer locks the prompt. No further guessing for a rarer answer.
+- Losing all 3 lives scores 0 for that prompt. Wrong guesses have no point penalty beyond the life.
+- Answer input: free text with fuzzy matching and aliases. A "Did you mean X?" confirm appears on near matches.
+- Speed never affects score
+- Hint: unlocks 90s after the prompt first opens. The timer is stored with a start timestamp, so reloading or leaving the tab does not reset it.
+- Hint content: a hand-written nudge per prompt (e.g. "Two of the answers are in West Africa")
+- Prompt order is random and the history prompt position is random. The pipeline decides both once per day, so every player sees the same order.
+
+## Scoring
+
+| Tier (low to high) | Base points | With hint | Hint deduction |
+|---|---|---|---|
+| Citizen | 10 | 10 | 0% |
+| Councillor | 20 | 18 | 10% |
+| Mayor | 35 | 28 | 20% |
+| Minister | 55 | 41 | 25% |
+| Prime Minister | 80 | 54 | 32.5% |
+| President | 100 | 60 | 40% |
+
+- Max score: 500 per day
+- Each prompt has exactly one President answer. On a rarity tie, the more viewed answer drops to Prime Minister.
+- Tiers are author/pipeline assigned. Live player data does not override them.
+- Big answer sets (50+ valid answers): every valid answer is accepted and tiered. The results screen shows at most 5 answers per tier.
+
+## Content rules
+
+- Language: English
+- Region split: 75% Western, 25% rest of world
+  - Western = Europe (including Russia), US, Canada, Australia, New Zealand
+  - Include occasional famous African and Asian events and people
+- Modern = 1990 to today. History = before 1990. History questions are balanced across regions.
+- History prompts per day: 0 (20%), 1 (73%), 2 (7%, about once per fortnight). Max 2.
+- Factual and verifiable only. No opinion questions.
+- Exclude any prompt whose answers could change within a month (no "current officeholder" prompts, no very recent news)
+- Every prompt carries a source URL and a one-line context note
+
+## Content pipeline
+
+- Question store: Google Sheet, one row per valid answer
+  - Columns: prompt_id, date, prompt text, answer, aliases, tier, hint, source URL, context note, status
+- Drafting: Python. The LLM step runs locally through Claude Code on a partner's Claude Pro plan (Pro does not include API access).
+- GitHub Actions (no LLM): Wikipedia pageview tiering, Wikidata aliases, validation, sheet sync
+- Auto-tiering: Wikipedia pageviews first (fewer views = rarer), the LLM adjusts edge cases, then human review
+- Answer lists: built to be complete using AI and deep search
+- Approval: one reviewer sets status to "approved"
+- Buffer: 14 days (70 prompts) approved before launch
+
+## Results and social
+
+- After all 5 prompts: full answer list with tiers, context notes and source links. Nothing is revealed mid-game.
+- Share text: puzzle number, total score, one emoji per prompt for its tier, a hint marker. No answers.
+- Percentile and bell curve (v1): unlock once a puzzle reaches 50 plays. Below that, show "Curve unlocks at 50 players" with a live counter (e.g. 23/50).
+- Leaderboard (v1.1): logged-in players only. Ties break by fewer hints, then fewer lives lost. Streak count shown alongside.
+- Archive (v1.1): past puzzles playable, free, not counted toward streaks or leaderboards
+- Missing-answer report button (v1.1): logged for review. Accepted answers go into the sheet.
+
+## Tech
+
+- Frontend: Next.js on Vercel
+- Backend: Supabase (anonymous scores in v1, auth in v1.1). Supabase stores users, plays, scores and reports, not questions.
+- Questions: Vercel reads the Google Sheet live, caches each day's puzzle (revalidate about every 10 minutes), and locks it once the day starts
+- Security:
+  - Answer checking runs in a Vercel server function. The browser only receives "correct, tier X" or "wrong, lives left". The full answer list is sent only after the 5th prompt.
+  - One counted play per device per day (random ID in the browser) plus a per-IP rate limit. Replays allowed, not counted.
+- Auth (v1.1): Google sign-in and email magic link, no passwords. Guest stats and streak merge into the new account.
+- Analytics: cookieless (Vercel Analytics or Plausible), no cookie banner. Publish a privacy policy (GDPR).
+- Workflow: one shared GitHub repo, PRs only (no direct pushes to main), a Vercel preview per PR, secrets in GitHub Secrets and Vercel env vars only
+
+## Look and feel
+
+- Parliamentary style: deep navy, gold accents, seal-style badges per tier
+- Board-game feel inspired by Risk (territory colours, thick borders, game-piece badges). No Risk name, logo, board art or card designs.
+- Background: world map, decorative only (no highlighting of answers)
+- Mobile: dimmed overlay and simplified border geometry behind the content
+- v1: one fixed modern map
+- v1.1: era rotation. The map era matches the day's history prompt when there is one, otherwise a random era.
+  - Source: aourednik/historical-basemaps (GPL-3.0). Credit the author in the footer and keep the map files in their own folder, separate from the game code.
+  - Modern borders: Natural Earth (public domain)
+
+## Repository layout
+
+- `website/`: Next.js app (Vercel root directory). `src/game` pure rules, `src/content` sheet reading and puzzle lock, `src/server` Supabase and rate limit, `src/ui` components, `src/app` pages and API routes
+- `questions/`: sheet schema, template, sample day; `drafts/` is git-ignored because drafts contain answers
+- `pipeline/`: Python content pipeline (brief, check-draft, ingest, tier, aliases, validate, sync)
+- `maps/`: map files and licences, separate from game code; copied into the website at build
+- `supabase/`: migrations (v1) and v1.1 drafts
+- `knowledge/`: this spec split by topic, each rule mapped to the code that implements it
+
+## Roadmap
+
+- v1 (launch Dec 1 to 6, 2026): daily game, lives, hints, results screen, share, guest stats, percentile curve, fixed modern map
+- v1.1: login, guest merge, leaderboard, streaks, archive, report button, era maps
+
+## Open items
+
+- Confirm Politicle.io availability and register it
+- Partner roles inside the site build (both build; split not yet defined)
+
+## Decision log
+
+- 2026-11-23/24: full spec settled in a design interview (this file)
+- 2026-11-24: template site scaffolded. Implementation choices, open to change:
+  - prompt_id = `YYYYMMDD-N`, where N is the day's position (1 to 5). This is how the pipeline's random order reaches the sheet without a new column.
+  - Puzzle #1 = `NEXT_PUBLIC_PUZZLE_EPOCH` (default 2026-12-01). A puzzle locks once its date has begun in UTC+14.
+  - The sheet stays private and is read with a Google service account. Publishing it as CSV would expose the answers.
+  - Prompts are played one at a time, in order. "Did you mean X?": Yes submits X. No submits the original guess, which counts as wrong. Repeating a wrong guess costs no life.
+  - Share emoji: Citizen ⬜, Councillor 🟩, Mayor 🟦, Minister 🟪, Prime Minister 🟥, President 🟨, out of lives ⬛, plus a "💡×N" line when hints were used
+  - Era and region are checked at the draft stage, because the sheet has no columns for them
+  - Pageview tiering only fills untiered `draft` prompts, so manual tier edits are never overwritten
+  - The 5-per-tier results cap applies only to answer sets of 50 or more

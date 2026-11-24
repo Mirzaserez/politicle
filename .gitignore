@@ -1,0 +1,31 @@
+# Dependencies and builds
+node_modules/
+website/.next/
+website/out/
+website/.generated/
+website/public/maps/
+website/next-env.d.ts
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Secrets: never commit. Use GitHub Secrets and Vercel env vars.
+.env
+.env.*
+!.env.example
+*service-account*.json
+
+# Drafted questions contain answers. Keep them out of the repo.
+questions/drafts/*
+!questions/drafts/README.md
+
+# Map build cache
+maps/.cache/
+
+# OS
+.DS_Store
+.vercel

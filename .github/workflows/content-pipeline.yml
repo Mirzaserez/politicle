@@ -1,0 +1,41 @@
+# No-LLM content steps: Wikipedia pageview tiering, Wikidata aliases, validation, sheet sync.
+# The LLM drafting step runs locally in Claude Code, never here.
+name: Content pipeline
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # daily, 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      require_buffer:
+        description: 'Fail when fewer than 14 approved days lie ahead'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-pipeline
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pipeline
+    env:
+      GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+      GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      GOOGLE_SHEET_TAB: ${{ vars.GOOGLE_SHEET_TAB || 'Questions' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+      - run: pip install -r requirements.txt
+      # Logs show only counts and review flags, never the answer list.
+      - run: python -m politicle_pipeline sync ${{ inputs.require_buffer && '--require-buffer' || '' }}
