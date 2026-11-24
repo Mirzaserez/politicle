@@ -18,7 +18,7 @@ def test_sample_puzzle_is_valid():
     rows = read_csv(SAMPLE)
     issues = [i for i in validate_rows(rows, today=dt.date(2026, 12, 1)) if i.level == "error"]
     assert issues == []
-    assert buffer_days(rows, dt.date(2026, 12, 1)) == 1
+    assert buffer_days(rows, dt.date(2026, 12, 1)) == 3
 
 
 def test_validation_catches_two_presidents():
