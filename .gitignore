@@ -18,6 +18,15 @@ __pycache__/
 .env.*
 !.env.example
 *service-account*.json
+# Google service-account key files, e.g. politicle-1a72b550730a.json. Never commit them:
+# Google disables keys it finds in public repos, and anyone could edit the question sheet.
+politicle-*.json
+*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].json
+# Stray credential files anywhere, and any JSON at the repo root
+*.pem
+*.p12
+*.key
+/*.json
 
 # Drafted questions contain answers. Keep them out of the repo.
 questions/drafts/*
