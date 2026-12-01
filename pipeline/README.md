@@ -25,10 +25,10 @@ Environment (never commit these; in Actions they come from GitHub Secrets):
 ## Daily drafting (local)
 
 ```bash
-python -m politicle_pipeline brief --date 2026-12-01
-# In Claude Code: "Follow questions/drafts/2026-12-01.brief.md"
-python -m politicle_pipeline check-draft ../questions/drafts/2026-12-01.json
-python -m politicle_pipeline ingest ../questions/drafts/2026-12-01.json
+python -m politicle_pipeline brief --date 2026-12-15
+# In Claude Code: "Follow questions/drafts/2026-12-15.brief.md"
+python -m politicle_pipeline check-draft ../questions/drafts/2026-12-15.json
+python -m politicle_pipeline ingest ../questions/drafts/2026-12-15.json
 ```
 
 ## Tests

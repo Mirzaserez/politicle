@@ -2,7 +2,7 @@
 
 Read this file before every change or prompt in this folder. When a decision changes, update the relevant section and add a line to the decision log at the bottom.
 
-Last updated: 2026-12-01 (domain registered)
+Last updated: 2026-12-01 (launch date set to Dec 15)
 
 ## Concept
 
@@ -111,7 +111,8 @@ Last updated: 2026-12-01 (domain registered)
 
 ## Roadmap
 
-- v1 (launch Dec 1 to 6, 2026): daily game, lives, hints, results screen, share, guest stats, percentile curve, fixed modern map
+- v1 (launch Tuesday 15 December 2026; puzzle #1 = 2026-12-15): daily game, lives, hints, results screen, share, guest stats, percentile curve, fixed modern map
+  - Buffer deadline: puzzles #1 to #14 (Dec 15 to 28, 70 prompts) approved by Dec 14
 - v1.1: login, guest merge, leaderboard, streaks, archive, report button, era maps
 
 ## Open items
@@ -134,3 +135,4 @@ Last updated: 2026-12-01 (domain registered)
 - 2026-12-01: GitHub repo github.com/Mirzaserez/politicle made public so `main` can be protected on a free plan (branch protection on private repos needs GitHub Pro). Only the sample days' answers are in the repo; drafts and secrets stay out.
 - 2026-12-01: politicle.io registered at Namecheap (1 year, auto-renew on, free domain privacy on, no PremiumDNS)
 - 2026-12-01: secret guards added because the repo is public: `.gitignore` rules for Google key files and credentials, and a gitleaks `secrets` check in CI, required on `main`
+- 2026-12-01: launch moved from Dec 1-6 to Tuesday 15 December 2026 (puzzle #1), to keep the full 14-day buffer; no questions were written by Dec 1
