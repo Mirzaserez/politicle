@@ -1,6 +1,8 @@
 # Roadmap
 
-## v1 (launch Dec 1 to 6, 2026)
+## v1 (launch Tuesday 15 December 2026)
+
+Buffer deadline: puzzles #1 to #14 (Dec 15 to 28, 70 prompts) approved by Dec 14.
 
 | Feature | Status in this template |
 |---|---|
@@ -20,4 +22,3 @@ Login, guest merge, leaderboard, streaks, archive, report button, era maps. Each
 ## Open items
 
 - Team roles inside the site build (all three build; split not yet defined).
-- Set the launch date: `NEXT_PUBLIC_PUZZLE_EPOCH` (puzzle #1), currently 2026-12-01.
