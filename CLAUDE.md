@@ -2,7 +2,7 @@
 
 Read this file before every change or prompt in this folder. When a decision changes, update the relevant section and add a line to the decision log at the bottom.
 
-Last updated: 2026-12-01 (team of three, GitHub repo)
+Last updated: 2026-12-01 (domain registered)
 
 ## Concept
 
@@ -10,7 +10,7 @@ Last updated: 2026-12-01 (team of three, GitHub repo)
 - 5 prompts per day, the same puzzle for every player
 - No time limit. A hint unlocks after 90 seconds per prompt.
 - Mostly modern politics, plus occasional history (past governments, ideologies, coups)
-- Domain: Politicle.io (availability not yet confirmed at a registrar)
+- Domain: politicle.io, registered at Namecheap on 2026-12-01 (expires 2027-12-01, auto-renew on, domain privacy on). DNS stays on Namecheap's default until it is pointed at Vercel.
 - Status: portfolio project, published on the web, possible business later
 - Team: three people working asynchronously on their own computers (GitHub: Mirzaserez, eilknur, boraevinc). All build the site and share content review.
 
@@ -115,7 +115,6 @@ Last updated: 2026-12-01 (team of three, GitHub repo)
 
 ## Open items
 
-- Register Politicle.io (the .io registry had no record of it on 2026-12-01; not yet bought)
 - Team roles inside the site build (all three build; split not yet defined)
 
 ## Decision log
@@ -132,3 +131,4 @@ Last updated: 2026-12-01 (team of three, GitHub repo)
   - The 5-per-tier results cap applies only to answer sets of 50 or more
 - 2026-12-01: team is three people, not two: Mirzaserez (repo owner), eilknur and boraevinc (invited with write access)
 - 2026-12-01: GitHub repo github.com/Mirzaserez/politicle made public so `main` can be protected on a free plan (branch protection on private repos needs GitHub Pro). Only the sample days' answers are in the repo; drafts and secrets stay out.
+- 2026-12-01: politicle.io registered at Namecheap (1 year, auto-renew on, free domain privacy on, no PremiumDNS)
