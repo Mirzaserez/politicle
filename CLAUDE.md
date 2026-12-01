@@ -86,7 +86,8 @@ Last updated: 2026-12-01 (domain registered)
 - Auth (v1.1): Google sign-in and email magic link, no passwords. Guest stats and streak merge into the new account.
 - Analytics: cookieless (Vercel Analytics or Plausible), no cookie banner. Publish a privacy policy (GDPR).
 - Workflow: one shared GitHub repo (github.com/Mirzaserez/politicle, public), PRs only (no direct pushes to main), a Vercel preview per PR, secrets in GitHub Secrets and Vercel env vars only
-  - `main` is protected: a PR is required, the `website` and `pipeline` CI checks must pass on an up-to-date branch, no force pushes. Zero approvals required.
+  - `main` is protected: a PR is required, the `website`, `pipeline` and `secrets` CI checks must pass on an up-to-date branch, no force pushes. Zero approvals required.
+  - Key files never go in the repo: `.gitignore` blocks Google key files and stray credentials, and the `secrets` CI check (gitleaks) fails any change that contains a key.
 
 ## Look and feel
 
@@ -132,3 +133,4 @@ Last updated: 2026-12-01 (domain registered)
 - 2026-12-01: team is three people, not two: Mirzaserez (repo owner), eilknur and boraevinc (invited with write access)
 - 2026-12-01: GitHub repo github.com/Mirzaserez/politicle made public so `main` can be protected on a free plan (branch protection on private repos needs GitHub Pro). Only the sample days' answers are in the repo; drafts and secrets stay out.
 - 2026-12-01: politicle.io registered at Namecheap (1 year, auto-renew on, free domain privacy on, no PremiumDNS)
+- 2026-12-01: secret guards added because the repo is public: `.gitignore` rules for Google key files and credentials, and a gitleaks `secrets` check in CI, required on `main`

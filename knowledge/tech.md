@@ -9,7 +9,8 @@
 | One counted play per device per day (random browser ID) plus per-IP rate limit; replays allowed, not counted | [useDeviceId.ts](../website/src/ui/hooks/useDeviceId.ts), [/api/play](../website/src/app/api/play/route.ts), [rate-limit.ts](../website/src/server/rate-limit.ts), unique index `plays_one_counted_per_device` |
 | Auth (v1.1): Google sign-in and email magic link, no passwords; guest stats and streak merge into the account | Flag `auth` in [features.ts](../website/src/config/features.ts); schema draft in [supabase/v1.1](../supabase/v1.1/) |
 | Analytics: cookieless, no cookie banner; publish a GDPR privacy policy | `@vercel/analytics` in [layout.tsx](../website/src/app/layout.tsx); [privacy page](../website/src/app/privacy/page.tsx) |
-| One shared repo, PRs only, Vercel preview per PR, secrets in GitHub Secrets and Vercel env vars | [.github/](../.github/); protect `main` in GitHub settings (require PR); [website/.env.example](../website/.env.example) lists every variable |
+| One shared repo, PRs only, Vercel preview per PR, secrets in GitHub Secrets and Vercel env vars | [.github/](../.github/); `main` protected (PR plus `website`, `pipeline`, `secrets` checks); [website/.env.example](../website/.env.example) lists every variable |
+| Keys never committed (repo is public) | [.gitignore](../.gitignore) blocks Google key files and credentials; `secrets` job (gitleaks) in [ci.yml](../.github/workflows/ci.yml) fails any change containing a key |
 
 ## Google Sheet access
 

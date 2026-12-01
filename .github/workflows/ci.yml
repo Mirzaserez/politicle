@@ -27,6 +27,22 @@ jobs:
       # build runs sync-assets first and type-checks the app
       - run: npm run build
 
+  # Fails if any commit in the push or pull request contains something that looks like a
+  # password, API key or private key (e.g. a Google service-account key file).
+  secrets:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false
+
   pipeline:
     runs-on: ubuntu-latest
     defaults:
