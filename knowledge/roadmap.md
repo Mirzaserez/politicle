@@ -19,6 +19,5 @@ Login, guest merge, leaderboard, streaks, archive, report button, era maps. Each
 
 ## Open items
 
-- Register Politicle.io (no record at the .io registry on 2026-12-01; not yet bought).
 - Team roles inside the site build (all three build; split not yet defined).
 - Set the launch date: `NEXT_PUBLIC_PUZZLE_EPOCH` (puzzle #1), currently 2026-12-01.

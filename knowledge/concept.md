@@ -4,6 +4,6 @@
 - 5 prompts per day, same puzzle for every player. Config: `PROMPTS_PER_DAY` in [website/src/game/rules.ts](../website/src/game/rules.ts).
 - No time limit. A hint unlocks after 90 seconds per prompt.
 - Mostly modern politics, plus occasional history (past governments, ideologies, coups).
-- Domain: Politicle.io (no record at the .io registry on 2026-12-01; not yet bought). Config: [website/src/config/site.ts](../website/src/config/site.ts).
+- Domain: politicle.io, registered at Namecheap on 2026-12-01 (expires 2027-12-01, auto-renew on). Config: [website/src/config/site.ts](../website/src/config/site.ts).
 - Status: portfolio project published on the web, possible business later.
 - Team: three people working asynchronously on their own computers (GitHub: Mirzaserez, eilknur, boraevinc); all build the site and share content review.
