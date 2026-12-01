@@ -2,7 +2,7 @@
 
 Read this file before every change or prompt in this folder. When a decision changes, update the relevant section and add a line to the decision log at the bottom.
 
-Last updated: 2026-11-24 (template scaffold)
+Last updated: 2026-12-01 (team of three, GitHub repo)
 
 ## Concept
 
@@ -12,7 +12,7 @@ Last updated: 2026-11-24 (template scaffold)
 - Mostly modern politics, plus occasional history (past governments, ideologies, coups)
 - Domain: Politicle.io (availability not yet confirmed at a registrar)
 - Status: portfolio project, published on the web, possible business later
-- Team: two people working asynchronously on two computers. Both build the site and share content review.
+- Team: three people working asynchronously on their own computers (GitHub: Mirzaserez, eilknur, boraevinc). All build the site and share content review.
 
 ## Game rules
 
@@ -85,7 +85,8 @@ Last updated: 2026-11-24 (template scaffold)
   - One counted play per device per day (random ID in the browser) plus a per-IP rate limit. Replays allowed, not counted.
 - Auth (v1.1): Google sign-in and email magic link, no passwords. Guest stats and streak merge into the new account.
 - Analytics: cookieless (Vercel Analytics or Plausible), no cookie banner. Publish a privacy policy (GDPR).
-- Workflow: one shared GitHub repo, PRs only (no direct pushes to main), a Vercel preview per PR, secrets in GitHub Secrets and Vercel env vars only
+- Workflow: one shared GitHub repo (github.com/Mirzaserez/politicle, public), PRs only (no direct pushes to main), a Vercel preview per PR, secrets in GitHub Secrets and Vercel env vars only
+  - `main` is protected: a PR is required, the `website` and `pipeline` CI checks must pass on an up-to-date branch, no force pushes. Zero approvals required.
 
 ## Look and feel
 
@@ -114,8 +115,8 @@ Last updated: 2026-11-24 (template scaffold)
 
 ## Open items
 
-- Confirm Politicle.io availability and register it
-- Partner roles inside the site build (both build; split not yet defined)
+- Register Politicle.io (the .io registry had no record of it on 2026-12-01; not yet bought)
+- Team roles inside the site build (all three build; split not yet defined)
 
 ## Decision log
 
@@ -129,3 +130,5 @@ Last updated: 2026-11-24 (template scaffold)
   - Era and region are checked at the draft stage, because the sheet has no columns for them
   - Pageview tiering only fills untiered `draft` prompts, so manual tier edits are never overwritten
   - The 5-per-tier results cap applies only to answer sets of 50 or more
+- 2026-12-01: team is three people, not two: Mirzaserez (repo owner), eilknur and boraevinc (invited with write access)
+- 2026-12-01: GitHub repo github.com/Mirzaserez/politicle made public so `main` can be protected on a free plan (branch protection on private repos needs GitHub Pro). Only the sample days' answers are in the repo; drafts and secrets stay out.
