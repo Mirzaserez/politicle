@@ -20,4 +20,5 @@ The sheet holds every answer, so it must stay private. Publishing it to the web 
 
 - The in-memory rate limiter counts per server instance. It caps bursts but is not a global limit across Vercel instances.
 - Without Supabase env vars the site stores plays in memory (development only).
+- Supabase project `politicle` (org `Politicle`, free plan, Zurich) runs `0001_plays.sql`. New tables get no API access automatically; each migration grants what the server needs. Details: [supabase/README.md](../supabase/README.md).
 - Without Google Sheet env vars the site serves the sample puzzle in `questions/sample/` (copied into `website/.generated/` at build).

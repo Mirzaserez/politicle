@@ -2,7 +2,7 @@
 
 Read this file before every change or prompt in this folder. When a decision changes, update the relevant section and add a line to the decision log at the bottom.
 
-Last updated: 2026-12-01 (launch date set to Dec 15)
+Last updated: 2026-12-02 (Supabase project created)
 
 ## Concept
 
@@ -79,6 +79,8 @@ Last updated: 2026-12-01 (launch date set to Dec 15)
 
 - Frontend: Next.js on Vercel
 - Backend: Supabase (anonymous scores in v1, auth in v1.1). Supabase stores users, plays, scores and reports, not questions.
+  - Project `politicle` in its own `Politicle` organization (free plan, Central EU / Zurich). v1 schema applied.
+  - New tables get no API access automatically. Each migration grants the server key (service role) only what it needs; the public key gets nothing.
 - Questions: Vercel reads the Google Sheet live, caches each day's puzzle (revalidate about every 10 minutes), and locks it once the day starts
 - Security:
   - Answer checking runs in a Vercel server function. The browser only receives "correct, tier X" or "wrong, lives left". The full answer list is sent only after the 5th prompt.
@@ -136,3 +138,4 @@ Last updated: 2026-12-01 (launch date set to Dec 15)
 - 2026-12-01: politicle.io registered at Namecheap (1 year, auto-renew on, free domain privacy on, no PremiumDNS)
 - 2026-12-01: secret guards added because the repo is public: `.gitignore` rules for Google key files and credentials, and a gitleaks `secrets` check in CI, required on `main`
 - 2026-12-01: launch moved from Dec 1-6 to Tuesday 15 December 2026 (puzzle #1), to keep the full 14-day buffer; no questions were written by Dec 1
+- 2026-12-02: Supabase project created in a separate `Politicle` organization (so teammates can join without access to other projects), region Zurich. Automatic API grants for new tables turned off; `0001_plays.sql` now grants the service role only select, insert, update and the stats function.

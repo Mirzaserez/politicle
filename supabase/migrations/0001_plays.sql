@@ -34,6 +34,11 @@ create index plays_puzzle_completed_scores
 
 alter table public.plays enable row level security;
 
+-- The project does not grant new tables to the API roles automatically, so access is granted here:
+-- the server key (service_role) only, and only what the site uses. anon and authenticated get nothing.
+revoke all on table public.plays from anon, authenticated, service_role;
+grant select, insert, update on table public.plays to service_role;
+
 -- Percentile and bell curve data for one puzzle, from completed counted plays only.
 -- histogram: 21 buckets of 25 points (index 20 holds a perfect 500).
 create or replace function public.puzzle_stats(p_puzzle integer, p_score integer)
@@ -60,3 +65,4 @@ as $$
 $$;
 
 revoke all on function public.puzzle_stats(integer, integer) from public, anon, authenticated;
+grant execute on function public.puzzle_stats(integer, integer) to service_role;
