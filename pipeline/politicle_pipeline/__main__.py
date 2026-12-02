@@ -26,7 +26,9 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("validate", help="[actions] validate the whole sheet")
     p.add_argument("--require-buffer", action="store_true", help="fail when fewer than 14 approved days lie ahead")
 
-    p = sub.add_parser("sync", help="[actions] tier, aliases, then validate")
+    sub.add_parser("sort", help="[actions] order rows by date, prompt, then rarity (Citizen to President)")
+
+    p = sub.add_parser("sync", help="[actions] tier, aliases, sort, then validate")
     p.add_argument("--require-buffer", action="store_true")
 
     args = parser.parse_args(argv)
@@ -54,6 +56,7 @@ def main(argv: list[str] | None = None) -> int:
         rows = draft_to_rows(draft)
         sheet.append_rows(rows)
         print(f"Appended {len(rows)} row(s) for {draft['date']} with status 'draft'.")
+        sheet.sort_sheet()
         return 0
 
     if args.command == "tier":
@@ -68,13 +71,20 @@ def main(argv: list[str] | None = None) -> int:
         aliases.run()
         return 0
 
+    if args.command == "sort":
+        from . import sheet
+
+        print("Sorted." if sheet.sort_sheet() else "Already in order.")
+        return 0
+
     from . import validate
 
     if args.command == "sync":
-        from . import aliases, tiering
+        from . import aliases, sheet, tiering
 
         tiering.run()
         aliases.run()
+        sheet.sort_sheet()
     return validate.run(require_buffer=args.require_buffer)
 
 

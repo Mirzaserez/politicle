@@ -26,7 +26,7 @@ import json
 import random
 from pathlib import Path
 
-from .config import BRIEF_TEMPLATE, DRAFTS_DIR, PROMPTS_PER_DAY
+from .config import BRIEF_TEMPLATE, DRAFTS_DIR, MIN_ANSWERS, PROMPTS_PER_DAY
 from .ordering import assign_positions, prompt_id
 from .rows import Row
 from .tiers import PRESIDENT, parse_tier
@@ -91,8 +91,8 @@ def check_draft(draft: dict) -> list[str]:
         if "\n" in str(p.get("context_note", "")):
             problems.append(f"{where}: context_note must be one line")
         answers = p.get("answers", [])
-        if len(answers) < 2:
-            problems.append(f"{where}: every prompt is multi-answer (2+ answers)")
+        if len(answers) < MIN_ANSWERS:
+            problems.append(f"{where}: {len(answers)} answer(s); every prompt needs at least {MIN_ANSWERS}, one per rarity tier. Pick a different prompt")
         tiers = [a.get("tier") for a in answers if a.get("tier")]
         for t in tiers:
             if not parse_tier(t):

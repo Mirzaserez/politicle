@@ -4,7 +4,7 @@ import { matchGuess, normalize } from '../matching';
 import { applyGuess, isComplete, newPlay, openPrompt, takeHint } from '../play-state';
 import { dateForPuzzle, hasPuzzleStarted, puzzleNumberForDate } from '../puzzle-number';
 import { buildResults } from '../results';
-import { BIG_ANSWER_SET, HINT_UNLOCK_MS, MAX_DAILY_SCORE } from '../rules';
+import { BIG_ANSWER_SET, HINT_UNLOCK_MS, MAX_DAILY_SCORE, MIN_ANSWERS_PER_PROMPT } from '../rules';
 import { pointsFor } from '../scoring';
 import { buildShareText } from '../share';
 import { TIERS, TIER_INFO, parseTier, type Tier } from '../tiers';
@@ -42,6 +42,10 @@ describe('scoring table', () => {
       ['President', 100, 60],
     ]);
     expect(5 * TIER_INFO.president.basePoints).toBe(MAX_DAILY_SCORE);
+  });
+
+  it('requires at least one answer per tier', () => {
+    expect(MIN_ANSWERS_PER_PROMPT).toBe(TIERS.length);
   });
 
   it('parses sheet tier labels', () => {

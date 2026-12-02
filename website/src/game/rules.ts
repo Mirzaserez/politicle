@@ -1,6 +1,8 @@
 // Fixed game constants from CLAUDE.md. Change them there first.
 
 export const PROMPTS_PER_DAY = 5;
+/** Unbreakable rule: a prompt needs at least one valid answer per rarity tier (6). Fewer = not served. */
+export const MIN_ANSWERS_PER_PROMPT = 6;
 export const LIVES_PER_PROMPT = 3;
 export const HINT_UNLOCK_MS = 90_000;
 export const MAX_DAILY_SCORE = 500;

@@ -1,5 +1,5 @@
 // Turns question-store rows (one per answer) into a day's puzzle. Column spec: questions/README.md.
-import { PROMPTS_PER_DAY } from '@/game/rules';
+import { MIN_ANSWERS_PER_PROMPT, PROMPTS_PER_DAY } from '@/game/rules';
 import { parseTier } from '@/game/tiers';
 import type { Answer, Prompt, Puzzle } from '@/game/types';
 
@@ -97,7 +97,7 @@ export function puzzleFromRows(rows: readonly SheetRow[], puzzleNumber: number, 
         contextNote: r.context_note && r.context_note !== first.context_note ? r.context_note : undefined,
       });
     }
-    if (answers.length < 2 || answers.filter((a) => a.tier === 'president').length !== 1) return null;
+    if (answers.length < MIN_ANSWERS_PER_PROMPT || answers.filter((a) => a.tier === 'president').length !== 1) return null;
     prompts.push({
       id: promptId,
       position: Number(m[2]),
