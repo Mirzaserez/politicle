@@ -6,6 +6,8 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
+from .tiers import TIERS_LOW_TO_HIGH
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DRAFTS_DIR = REPO_ROOT / "questions" / "drafts"
 BRIEF_TEMPLATE = REPO_ROOT / "pipeline" / "prompts" / "drafting-brief.md"
@@ -28,7 +30,11 @@ SHEET_COLUMNS = [
     "context_note",
     "status",
 ]
-STATUSES = {"draft", "review", "approved", "rejected"}
+# Status dropdown in the sheet. Only `approved` is served; `denied` rows are ignored everywhere.
+STATUSES = {"draft", "approved", "denied"}
+# Unbreakable rule: every prompt has at least as many valid answers as there are rarity tiers (6).
+# Validation, check-draft and the website all refuse a prompt below this, whatever its status.
+MIN_ANSWERS = len(TIERS_LOW_TO_HIGH)
 
 
 @dataclass(frozen=True)

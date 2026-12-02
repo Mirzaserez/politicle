@@ -9,6 +9,7 @@ from dataclasses import dataclass, field, fields
 from pathlib import Path
 
 from .config import SHEET_COLUMNS
+from .tiers import TIERS_LOW_TO_HIGH
 
 PROMPT_ID = re.compile(r"^(\d{8})-([1-9])$")
 
@@ -60,6 +61,15 @@ def group_by_prompt(rows: list[Row]) -> "OrderedDict[str, list[Row]]":
     for r in rows:
         groups.setdefault(r.prompt_id, []).append(r)
     return groups
+
+
+def sheet_order(row: Row) -> tuple:
+    """Sheet order: by date, then prompt, then rarity ascending (Citizen first, President last).
+
+    Unknown or empty tiers go after President, so untiered drafts sit at the end of their prompt.
+    """
+    rank = TIERS_LOW_TO_HIGH.index(row.tier) if row.tier in TIERS_LOW_TO_HIGH else len(TIERS_LOW_TO_HIGH)
+    return (row.date, row.prompt_id, rank, row.answer.lower())
 
 
 def normalize(text: str) -> str:

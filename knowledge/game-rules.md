@@ -3,7 +3,7 @@
 | Rule | Where it is implemented |
 |---|---|
 | Daily reset at each player's local midnight; puzzles keyed by puzzle number | [puzzle-number.ts](../website/src/game/puzzle-number.ts) (local date → number), [Game.tsx](../website/src/ui/components/Game.tsx) (reloads at local midnight) |
-| Every prompt is multi-answer | Pipeline validation requires 2+ answers: [validate.py](../pipeline/politicle_pipeline/validate.py) |
+| Every prompt is multi-answer, with at least 6 answers (one per tier). Unbreakable: fewer means the prompt is replaced | `MIN_ANSWERS` in [config.py](../pipeline/politicle_pipeline/config.py), enforced by [validate.py](../pipeline/politicle_pipeline/validate.py) (any status) and `check_draft` in [drafting.py](../pipeline/politicle_pipeline/drafting.py); the site refuses such prompts via `MIN_ANSWERS_PER_PROMPT` in [rules.ts](../website/src/game/rules.ts) and [parse.ts](../website/src/content/parse.ts) |
 | 3 lives per prompt; each wrong guess costs one life | `LIVES_PER_PROMPT` in [rules.ts](../website/src/game/rules.ts), [play-state.ts](../website/src/game/play-state.ts) |
 | First correct answer locks the prompt | [play-state.ts](../website/src/game/play-state.ts) `applyGuess` |
 | Losing all 3 lives scores 0; no point penalty beyond the life | [play-state.ts](../website/src/game/play-state.ts) |

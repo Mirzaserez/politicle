@@ -24,7 +24,7 @@ def run() -> None:
 
     updates = []
     for row in sheet.read_rows():
-        if row.status in ("approved", "rejected") or not row.answer:
+        if row.status in ("approved", "denied") or not row.answer:
             continue
         article = wiki.resolve_article(row.answer)
         if not article or not article[1]:

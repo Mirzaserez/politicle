@@ -2,7 +2,7 @@
 
 Read this file before every change or prompt in this folder. When a decision changes, update the relevant section and add a line to the decision log at the bottom.
 
-Last updated: 2026-12-02 (privacy policy published)
+Last updated: 2026-12-02 (6-answer minimum, sheet order, status dropdown; privacy policy published)
 
 ## Concept
 
@@ -17,7 +17,7 @@ Last updated: 2026-12-02 (privacy policy published)
 ## Game rules
 
 - Daily reset at each player's local midnight. Puzzles are keyed by puzzle number.
-- Every prompt is multi-answer
+- Every prompt is multi-answer. **Unbreakable rule:** every prompt has at least 6 valid answers, one per rarity tier. A prompt with fewer is replaced, never served, whatever its status.
 - 3 lives per prompt. Each wrong guess costs one life.
 - The first correct answer locks the prompt. No further guessing for a rarer answer.
 - Losing all 3 lives scores 0 for that prompt. Wrong guesses have no point penalty beyond the life.
@@ -51,6 +51,7 @@ Last updated: 2026-12-02 (privacy policy published)
   - Include occasional famous African and Asian events and people
 - Modern = 1990 to today. History = before 1990. History questions are balanced across regions.
 - History prompts per day: 0 (20%), 1 (73%), 2 (7%, about once per fortnight). Max 2.
+- **Unbreakable rule:** every prompt has at least 6 valid answers, one per rarity tier. A prompt with fewer is replaced, never served, whatever its status.
 - Factual and verifiable only. No opinion questions.
 - Exclude any prompt whose answers could change within a month (no "current officeholder" prompts, no very recent news)
 - Every prompt carries a source URL and a one-line context note
@@ -59,6 +60,8 @@ Last updated: 2026-12-02 (privacy policy published)
 
 - Question store: Google Sheet, one row per valid answer
   - Columns: prompt_id, date, prompt text, answer, aliases, tier, hint, source URL, context note, status
+  - Status is a dropdown: `draft`, `approved`, `denied`. Only `approved` is served; `denied` rows are ignored.
+  - Row order: by date, then prompt, then rarity ascending (Citizen first, President last). The pipeline re-sorts after `ingest` and on every `sync`.
 - Drafting: Python. The LLM step runs locally through Claude Code on a partner's Claude Pro plan (Pro does not include API access).
 - GitHub Actions (no LLM): Wikipedia pageview tiering, Wikidata aliases, validation, sheet sync
 - Auto-tiering: Wikipedia pageviews first (fewer views = rarer), the LLM adjusts edge cases, then human review
@@ -148,3 +151,5 @@ Last updated: 2026-12-02 (privacy policy published)
 - 2026-12-02: Vercel project created (Hobby, functions in fra1). Previews use start date 2026-12-01 for a beta of the drafted Dec 1 to 14 days; production keeps 2026-12-15. The website reads the Google key as one `GOOGLE_SERVICE_ACCOUNT_JSON` value.
 - 2026-12-02: politicle.io connected to Vercel. Namecheap parking records replaced by the A and www CNAME records Vercel asked for; politicle.io is the main address and www redirects to it.
 - 2026-12-02: privacy policy written from what the code does. The three founders are joint controllers, privacy@politicle.io (forwarded by Namecheap) is the contact, and plays are kept 24 months (pg_cron cleanup in `0002_plays_retention.sql`). The page shows the visitor's device ID so they can quote it in a request.
+- 2026-12-02: unbreakable rule: every prompt needs at least 6 answers (one per tier). 31 of the 75 drafted prompts (Dec 1 to 15) had fewer and were replaced with new `draft` prompts, keeping each day's positions and era mix; Dec 1 and 2 were already locked in the site cache, so their beta plays are unaffected. Enforced in `validate` (error for any status), `check-draft` and the website parser.
+- 2026-12-02: sheet statuses reduced to a dropdown of `draft`, `approved`, `denied` (`review` and `rejected` dropped). Sheet rows sorted by date, prompt, then rarity ascending; new `sort` pipeline command, also run by `ingest` and `sync`.

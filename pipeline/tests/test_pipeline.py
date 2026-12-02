@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from politicle_pipeline.aliases import merged_aliases  # noqa: E402
 from politicle_pipeline.drafting import HISTORY_WEIGHTS, check_draft, draft_to_rows, draw_day_plan  # noqa: E402
-from politicle_pipeline.rows import Row, read_csv  # noqa: E402
+from politicle_pipeline.rows import Row, read_csv, sheet_order  # noqa: E402
 from politicle_pipeline.tiering import assign_tiers, plan_updates  # noqa: E402
 from politicle_pipeline.validate import buffer_days, validate_rows  # noqa: E402
 
@@ -79,7 +79,8 @@ def test_draft_roundtrip_assigns_unique_positions():
         "hint": "H",
         "source_url": "https://example.org",
         "context_note": "Note",
-        "answers": [{"answer": "X", "aliases": [], "tier": None}, {"answer": "Y", "aliases": ["Why"], "tier": None}],
+        "answers": [{"answer": "X", "aliases": [], "tier": None}, {"answer": "Y", "aliases": ["Why"], "tier": None}]
+        + [{"answer": f"Z{i}", "aliases": [], "tier": None} for i in range(4)],
     }
     draft = {"date": "2026-12-01", "prompts": [dict(prompt, text=f"Q{i}") for i in range(5)]}
     assert check_draft(draft) == []
@@ -90,6 +91,40 @@ def test_draft_roundtrip_assigns_unique_positions():
 
 def test_check_draft_rejects_three_history_prompts():
     p = {"era": "history", "region": "western", "text": "Q", "hint": "H", "source_url": "https://x.org", "context_note": "N",
-         "answers": [{"answer": "A"}, {"answer": "B"}]}
+         "answers": [{"answer": a} for a in "ABCDEF"]}
     draft = {"date": "2026-12-01", "prompts": [p, p, p, dict(p, era="modern"), dict(p, era="modern")]}
     assert any("history" in problem for problem in check_draft(draft))
+
+
+def test_validation_rejects_prompt_with_fewer_answers_than_tiers():
+    rows = [r for r in read_csv(SAMPLE) if not (r.prompt_id == "20261201-1" and r.tier == "Citizen")]
+    for status in ("approved", "draft"):
+        for r in rows:
+            if r.prompt_id == "20261201-1":
+                r.status = status
+        errors = [i for i in validate_rows(rows, today=dt.date(2026, 12, 1)) if i.level == "error"]
+        assert any(i.where == "20261201-1" and "at least 6" in i.message for i in errors), status
+
+
+def test_check_draft_rejects_five_answers():
+    p = {"era": "modern", "region": "western", "text": "Q", "hint": "H", "source_url": "https://x.org", "context_note": "N",
+         "answers": [{"answer": a} for a in "ABCDE"]}
+    draft = {"date": "2026-12-01", "prompts": [dict(p, text=f"Q{i}") for i in range(5)]}
+    assert any("at least 6" in problem for problem in check_draft(draft))
+
+
+def test_denied_rows_are_ignored():
+    rows = read_csv(SAMPLE) + [Row(prompt_id="20261201-9", date="2026-12-01", answer="X", status="denied")]
+    assert [i for i in validate_rows(rows, today=dt.date(2026, 12, 1)) if i.level == "error"] == []
+
+
+def test_sheet_order_is_date_prompt_then_rarity():
+    rows = [
+        Row(prompt_id="20261202-1", date="2026-12-02", answer="A", tier="Citizen"),
+        Row(prompt_id="20261201-2", date="2026-12-01", answer="B", tier="President"),
+        Row(prompt_id="20261201-2", date="2026-12-01", answer="C", tier=""),
+        Row(prompt_id="20261201-2", date="2026-12-01", answer="D", tier="Citizen"),
+        Row(prompt_id="20261201-1", date="2026-12-01", answer="E", tier="Mayor"),
+        Row(prompt_id="20261201-2", date="2026-12-01", answer="F", tier="Prime Minister"),
+    ]
+    assert [r.answer for r in sorted(rows, key=sheet_order)] == ["E", "D", "F", "B", "C", "A"]

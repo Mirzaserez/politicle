@@ -1,7 +1,8 @@
 """Validates the question sheet against the spec. Errors block; warnings inform.
 
-Strictness by status: `review` and `approved` rows must be complete. `draft` rows only get
-warnings for fields the pipeline fills later (tier). `rejected` rows are ignored.
+Strictness by status: `approved` rows must be complete. `draft` rows only get warnings for
+fields the pipeline fills later (tier). `denied` rows are ignored. The minimum answer count
+(MIN_ANSWERS = number of tiers) is an error for every prompt, whatever its status.
 """
 
 from __future__ import annotations
@@ -10,7 +11,7 @@ import datetime as dt
 from collections import defaultdict
 from dataclasses import dataclass
 
-from .config import BUFFER_DAYS, PROMPTS_PER_DAY, STATUSES
+from .config import BUFFER_DAYS, MIN_ANSWERS, PROMPTS_PER_DAY, STATUSES
 from .rows import PROMPT_ID, Row, group_by_prompt, normalize
 from .tiers import PRESIDENT, parse_tier
 
@@ -35,7 +36,7 @@ def _valid_date(value: str) -> bool:
 
 def validate_prompt(prompt_id: str, group: list[Row]) -> list[Issue]:
     issues: list[Issue] = []
-    strict = any(r.status in ("review", "approved") for r in group)
+    strict = any(r.status == "approved" for r in group)
 
     def err(msg: str, strict_only: bool = False) -> None:
         level = "error" if (strict or not strict_only) else "warning"
@@ -75,8 +76,8 @@ def validate_prompt(prompt_id: str, group: list[Row]) -> list[Issue]:
         if not r.tier:
             err(f"row {r.sheet_row}: tier is empty", strict_only=True)
 
-    if len(group) < 2:
-        err("every prompt needs 2 or more valid answers")
+    if len(group) < MIN_ANSWERS:
+        err(f"{len(group)} answer(s); every prompt needs at least {MIN_ANSWERS} (one per rarity tier). Replace this prompt")
     presidents = sum(1 for r in group if parse_tier(r.tier) == PRESIDENT)
     if presidents != 1 and all(r.tier for r in group):
         err(f"exactly one President answer required (found {presidents})")
@@ -92,7 +93,7 @@ def validate_prompt(prompt_id: str, group: list[Row]) -> list[Issue]:
 
 
 def validate_rows(rows: list[Row], today: dt.date | None = None, require_buffer: bool = False) -> list[Issue]:
-    live = [r for r in rows if r.status != "rejected"]
+    live = [r for r in rows if r.status != "denied"]
     groups = group_by_prompt(live)
     issues = [i for pid, g in groups.items() for i in validate_prompt(pid, g)]
 

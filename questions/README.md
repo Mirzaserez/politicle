@@ -17,7 +17,11 @@ The first row of the sheet tab (default tab name `Questions`) must hold exactly 
 | `hint` | text | Hand-written nudge, e.g. "Two of the answers are in West Africa". Same for every row of a prompt. |
 | `source_url` | `https://...` | Source for the answer list. |
 | `context_note` | one line | Shown on the results screen. |
-| `status` | `draft`, `review`, `approved`, `rejected` | Only `approved` rows are served. One reviewer sets `approved`. Automation never edits approved rows. |
+| `status` | `draft`, `approved`, `denied` (dropdown) | Only `approved` rows are served; `denied` rows are ignored. One reviewer sets `approved`. Automation never edits approved rows. |
+
+## Row order
+
+Rows are sorted by `date`, then `prompt_id`, then tier from Citizen (least rare) to President (rarest). Untiered rows sit at the end of their prompt. `python -m politicle_pipeline sort` re-sorts; `ingest` and `sync` do it automatically.
 
 ## Folders
 
@@ -26,6 +30,7 @@ The first row of the sheet tab (default tab name `Questions`) must hold exactly 
 
 ## Rules a day must meet
 
-- 5 prompts, positions 1 to 5, every prompt with 2 or more answers.
+- 5 prompts, positions 1 to 5.
+- **Unbreakable rule:** every prompt has at least 6 valid answers, one per rarity tier. A prompt with fewer is replaced, never served, whatever its status.
 - History prompts: 0, 1 or 2 (target odds 20% / 73% / 7%).
 - See [knowledge/content-rules.md](../knowledge/content-rules.md) for the full content rules.

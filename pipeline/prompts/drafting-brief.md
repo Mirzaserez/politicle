@@ -17,7 +17,7 @@ Draft exactly 5 prompts, one per slot. The order here does not matter; the pipel
 ## Rules (from CLAUDE.md, all mandatory)
 
 - Language: English.
-- Every prompt is open and multi-answer: several valid answers, ideally 5 or more. Big sets (50+) are fine.
+- Every prompt is open and multi-answer. **Unbreakable rule: at least 6 valid answers (one per rarity tier).** If the complete answer list has fewer than 6, choose a different prompt or widen its scope (for example a longer date range). `check-draft` rejects anything below 6. Big sets (50+) are fine.
 - Western = Europe (including Russia), US, Canada, Australia, New Zealand. Rest of world may include famous African and Asian events and people.
 - Modern = 1990 to today. History = before 1990 (past governments, ideologies, coups). Balance history across regions over time.
 - Factual and verifiable only. No opinion questions.
