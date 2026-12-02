@@ -2,7 +2,7 @@
 
 Read this file before every change or prompt in this folder. When a decision changes, update the relevant section and add a line to the decision log at the bottom.
 
-Last updated: 2026-12-02 (Vercel project live)
+Last updated: 2026-12-02 (politicle.io live on Vercel)
 
 ## Concept
 
@@ -10,7 +10,7 @@ Last updated: 2026-12-02 (Vercel project live)
 - 5 prompts per day, the same puzzle for every player
 - No time limit. A hint unlocks after 90 seconds per prompt.
 - Mostly modern politics, plus occasional history (past governments, ideologies, coups)
-- Domain: politicle.io, registered at Namecheap on 2026-12-01 (expires 2027-12-01, auto-renew on, domain privacy on). DNS stays on Namecheap's default until it is pointed at Vercel.
+- Domain: politicle.io, registered at Namecheap on 2026-12-01 (expires 2027-12-01, auto-renew on, domain privacy on). DNS (Namecheap BasicDNS) points to Vercel: A `@` → 216.198.79.1 and CNAME `www` → Vercel. www.politicle.io redirects (308) to politicle.io. Vercel issues the HTTPS certificate.
 - Status: portfolio project, published on the web, possible business later
 - Team: three people working asynchronously on their own computers (GitHub: Mirzaserez, eilknur, boraevinc). All build the site and share content review.
 
@@ -78,7 +78,7 @@ Last updated: 2026-12-02 (Vercel project live)
 ## Tech
 
 - Frontend: Next.js on Vercel
-  - Vercel project `politicle` (Hobby plan, owned by Mirzaserez), root directory `website`, server functions in Frankfurt (`fra1`). Vercel's GitHub app can see only this repo. Live at politicle.vercel.app until the domain is connected.
+  - Vercel project `politicle` (Hobby plan, owned by Mirzaserez), root directory `website`, server functions in Frankfurt (`fra1`). Vercel's GitHub app can see only this repo. Live at politicle.io (politicle.vercel.app also works).
   - Production starts at puzzle #1 = 2026-12-15. Previews start at 2026-12-01 so the team can beta-test Dec 1 to 14.
   - Previews and production share the Supabase database. Beta plays use puzzle numbers 1 to 14, so the `plays` table is emptied on Dec 14 before launch.
 - Backend: Supabase (anonymous scores in v1, auth in v1.1). Supabase stores users, plays, scores and reports, not questions.
@@ -144,3 +144,4 @@ Last updated: 2026-12-02 (Vercel project live)
 - 2026-12-01: launch moved from Dec 1-6 to Tuesday 15 December 2026 (puzzle #1), to keep the full 14-day buffer; no questions were written by Dec 1
 - 2026-12-02: Supabase project created in a separate `Politicle` organization (so teammates can join without access to other projects), region Zurich. Automatic API grants for new tables turned off; `0001_plays.sql` now grants the service role only select, insert, update and the stats function.
 - 2026-12-02: Vercel project created (Hobby, functions in fra1). Previews use start date 2026-12-01 for a beta of the drafted Dec 1 to 14 days; production keeps 2026-12-15. The website reads the Google key as one `GOOGLE_SERVICE_ACCOUNT_JSON` value.
+- 2026-12-02: politicle.io connected to Vercel. Namecheap parking records replaced by the A and www CNAME records Vercel asked for; politicle.io is the main address and www redirects to it.
