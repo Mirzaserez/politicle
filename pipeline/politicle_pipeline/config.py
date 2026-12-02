@@ -12,8 +12,9 @@ BRIEF_TEMPLATE = REPO_ROOT / "pipeline" / "prompts" / "drafting-brief.md"
 
 PROMPTS_PER_DAY = 5
 BUFFER_DAYS = 14
-# Wikimedia asks automated clients for a descriptive User-Agent. Keep it generic (no personal details).
-USER_AGENT = "PoliticleContentPipeline/0.1 (daily quiz content tooling)"
+# Wikimedia requires a User-Agent with contact details and throttles clients without one
+# (HTTP 429 on every pageview call). The public repo URL is the contact; no personal details.
+USER_AGENT = "PoliticleContentPipeline/0.1 (https://github.com/Mirzaserez/politicle)"
 
 SHEET_COLUMNS = [
     "prompt_id",
