@@ -2,7 +2,7 @@
 
 Read this file before every change or prompt in this folder. When a decision changes, update the relevant section and add a line to the decision log at the bottom.
 
-Last updated: 2026-12-02 (Supabase project created)
+Last updated: 2026-12-02 (Vercel project live)
 
 ## Concept
 
@@ -78,6 +78,9 @@ Last updated: 2026-12-02 (Supabase project created)
 ## Tech
 
 - Frontend: Next.js on Vercel
+  - Vercel project `politicle` (Hobby plan, owned by Mirzaserez), root directory `website`, server functions in Frankfurt (`fra1`). Vercel's GitHub app can see only this repo. Live at politicle.vercel.app until the domain is connected.
+  - Production starts at puzzle #1 = 2026-12-15. Previews start at 2026-12-01 so the team can beta-test Dec 1 to 14.
+  - Previews and production share the Supabase database. Beta plays use puzzle numbers 1 to 14, so the `plays` table is emptied on Dec 14 before launch.
 - Backend: Supabase (anonymous scores in v1, auth in v1.1). Supabase stores users, plays, scores and reports, not questions.
   - Project `politicle` in its own `Politicle` organization (free plan, Central EU / Zurich). v1 schema applied.
   - New tables get no API access automatically. Each migration grants the server key (service role) only what it needs; the public key gets nothing.
@@ -115,6 +118,7 @@ Last updated: 2026-12-02 (Supabase project created)
 
 - v1 (launch Tuesday 15 December 2026; puzzle #1 = 2026-12-15): daily game, lives, hints, results screen, share, guest stats, percentile curve, fixed modern map
   - Buffer deadline: puzzles #1 to #14 (Dec 15 to 28, 70 prompts) approved by Dec 14
+  - Dec 14: empty the Supabase `plays` table (beta plays share puzzle numbers with launch)
 - v1.1: login, guest merge, leaderboard, streaks, archive, report button, era maps
 
 ## Open items
@@ -139,3 +143,4 @@ Last updated: 2026-12-02 (Supabase project created)
 - 2026-12-01: secret guards added because the repo is public: `.gitignore` rules for Google key files and credentials, and a gitleaks `secrets` check in CI, required on `main`
 - 2026-12-01: launch moved from Dec 1-6 to Tuesday 15 December 2026 (puzzle #1), to keep the full 14-day buffer; no questions were written by Dec 1
 - 2026-12-02: Supabase project created in a separate `Politicle` organization (so teammates can join without access to other projects), region Zurich. Automatic API grants for new tables turned off; `0001_plays.sql` now grants the service role only select, insert, update and the stats function.
+- 2026-12-02: Vercel project created (Hobby, functions in fra1). Previews use start date 2026-12-01 for a beta of the drafted Dec 1 to 14 days; production keeps 2026-12-15. The website reads the Google key as one `GOOGLE_SERVICE_ACCOUNT_JSON` value.
