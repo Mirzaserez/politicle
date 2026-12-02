@@ -12,7 +12,7 @@ Last updated: 2026-12-02 (6-answer minimum, sheet order, status dropdown; privac
 - Mostly modern politics, plus occasional history (past governments, ideologies, coups)
 - Domain: politicle.io, registered at Namecheap on 2026-12-01 (expires 2027-12-01, auto-renew on, domain privacy on). DNS (Namecheap BasicDNS) points to Vercel: A `@` → 216.198.79.1 and CNAME `www` → Vercel. www.politicle.io redirects (308) to politicle.io. Vercel issues the HTTPS certificate.
 - Status: portfolio project, published on the web, possible business later
-- Team: three people working asynchronously on their own computers (GitHub: Mirzaserez, eilknur, boraevinc). All build the site and share content review.
+- Team: three people working asynchronously on their own computers (GitHub: Mirzaserez, eilknur07, boraevinc). All build the site and share content review.
 
 ## Game rules
 
@@ -153,3 +153,4 @@ Last updated: 2026-12-02 (6-answer minimum, sheet order, status dropdown; privac
 - 2026-12-02: privacy policy written from what the code does. The three founders are joint controllers, privacy@politicle.io (forwarded by Namecheap) is the contact, and plays are kept 24 months (pg_cron cleanup in `0002_plays_retention.sql`). The page shows the visitor's device ID so they can quote it in a request.
 - 2026-12-02: unbreakable rule: every prompt needs at least 6 answers (one per tier). 31 of the 75 drafted prompts (Dec 1 to 15) had fewer and were replaced with new `draft` prompts, keeping each day's positions and era mix; Dec 1 and 2 were already locked in the site cache, so their beta plays are unaffected. Enforced in `validate` (error for any status), `check-draft` and the website parser.
 - 2026-12-02: sheet statuses reduced to a dropdown of `draft`, `approved`, `denied` (`review` and `rejected` dropped). Sheet rows sorted by date, prompt, then rarity ascending; new `sort` pipeline command, also run by `ingest` and `sync`.
+- 2026-12-02: teammate's GitHub account is `eilknur07`, not `eilknur` (wrong name given). The invite to `eilknur` was cancelled and `eilknur07` invited with write access.
