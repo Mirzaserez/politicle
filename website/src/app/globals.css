@@ -596,6 +596,20 @@ h4 {
   margin-bottom: 0.4rem;
 }
 
+.prose h2 {
+  margin-top: 1.6rem;
+}
+
+.device-id code {
+  overflow-wrap: anywhere;
+}
+
+.btn-small {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.85rem;
+  margin-left: 0.25rem;
+}
+
 .tier-table {
   width: 100%;
   border-collapse: collapse;
