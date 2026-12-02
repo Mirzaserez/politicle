@@ -3,6 +3,7 @@
 Stores users, plays, scores and reports. Never questions (those stay in the Google Sheet).
 
 - [migrations/](migrations/): applied schema. v1 = `0001_plays.sql` (anonymous plays, one counted play per device per puzzle, `puzzle_stats` for the percentile curve).
+  - `0002_plays_retention.sql`: monthly pg_cron job that deletes plays older than 24 months, as the privacy policy promises. Applied 2026-12-02.
 - [v1.1/](v1.1/): drafts for login, guest merge, leaderboard, streaks, reports. Not applied. Add explicit grants before applying (see Project below).
 
 ## Apply
