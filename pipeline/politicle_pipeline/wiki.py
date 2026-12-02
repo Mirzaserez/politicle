@@ -6,11 +6,27 @@ import datetime as dt
 import urllib.parse
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 from .config import USER_AGENT
 
 SESSION = requests.Session()
 SESSION.headers["User-Agent"] = USER_AGENT
+# Wikimedia rate-limits bursts (HTTP 429). Wait as told by Retry-After, with backoff, instead of failing the run.
+SESSION.mount(
+    "https://",
+    HTTPAdapter(
+        max_retries=Retry(
+            total=8,
+            backoff_factor=2,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=("GET",),
+            respect_retry_after_header=True,
+            raise_on_status=False,
+        )
+    ),
+)
 WIKI_API = "https://en.wikipedia.org/w/api.php"
 PAGEVIEWS = "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user"
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
