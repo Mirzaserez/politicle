@@ -20,5 +20,7 @@ The sheet holds every answer, so it must stay private. Publishing it to the web 
 
 - The in-memory rate limiter counts per server instance. It caps bursts but is not a global limit across Vercel instances.
 - Without Supabase env vars the site stores plays in memory (development only).
+- Vercel project `politicle`: root `website`, functions in `fra1` ([vercel.json](../website/vercel.json)). Env vars: production `NEXT_PUBLIC_PUZZLE_EPOCH=2026-12-15` and `NEXT_PUBLIC_SITE_URL`; previews `NEXT_PUBLIC_PUZZLE_EPOCH=2026-12-01` (beta); both get `GOOGLE_SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON` (politicle-web, view-only), `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (Supabase secret key). Keys are entered in Vercel only.
+- Previews share the production database, so the `plays` table is emptied on Dec 14 before launch.
 - Supabase project `politicle` (org `Politicle`, free plan, Zurich) runs `0001_plays.sql`. New tables get no API access automatically; each migration grants what the server needs. Details: [supabase/README.md](../supabase/README.md).
 - Without Google Sheet env vars the site serves the sample puzzle in `questions/sample/` (copied into `website/.generated/` at build).
