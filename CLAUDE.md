@@ -2,7 +2,7 @@
 
 Read this file before every change or prompt in this folder. When a decision changes, update the relevant section and add a line to the decision log at the bottom.
 
-Last updated: 2026-12-02 (6-answer minimum, sheet order, status dropdown)
+Last updated: 2026-12-02 (6-answer minimum, sheet order, status dropdown; privacy policy published)
 
 ## Concept
 
@@ -93,6 +93,8 @@ Last updated: 2026-12-02 (6-answer minimum, sheet order, status dropdown)
   - One counted play per device per day (random ID in the browser) plus a per-IP rate limit. Replays allowed, not counted.
 - Auth (v1.1): Google sign-in and email magic link, no passwords. Guest stats and streak merge into the new account.
 - Analytics: cookieless (Vercel Analytics or Plausible), no cookie banner. Publish a privacy policy (GDPR).
+  - Privacy policy published at /privacy. Joint controllers: Timuçin Mirza Serez, Emir İknur, Bora Evinç. Contact privacy@politicle.io (Namecheap email forwarding).
+  - Plays are deleted 24 months after they start (monthly Supabase pg_cron job). Update the policy before collecting anything new.
 - Workflow: one shared GitHub repo (github.com/Mirzaserez/politicle, public), PRs only (no direct pushes to main), a Vercel preview per PR, secrets in GitHub Secrets and Vercel env vars only
   - `main` is protected: a PR is required, the `website`, `pipeline` and `secrets` CI checks must pass on an up-to-date branch, no force pushes. Zero approvals required.
   - Key files never go in the repo: `.gitignore` blocks Google key files and stray credentials, and the `secrets` CI check (gitleaks) fails any change that contains a key.
@@ -148,5 +150,6 @@ Last updated: 2026-12-02 (6-answer minimum, sheet order, status dropdown)
 - 2026-12-02: Supabase project created in a separate `Politicle` organization (so teammates can join without access to other projects), region Zurich. Automatic API grants for new tables turned off; `0001_plays.sql` now grants the service role only select, insert, update and the stats function.
 - 2026-12-02: Vercel project created (Hobby, functions in fra1). Previews use start date 2026-12-01 for a beta of the drafted Dec 1 to 14 days; production keeps 2026-12-15. The website reads the Google key as one `GOOGLE_SERVICE_ACCOUNT_JSON` value.
 - 2026-12-02: politicle.io connected to Vercel. Namecheap parking records replaced by the A and www CNAME records Vercel asked for; politicle.io is the main address and www redirects to it.
+- 2026-12-02: privacy policy written from what the code does. The three founders are joint controllers, privacy@politicle.io (forwarded by Namecheap) is the contact, and plays are kept 24 months (pg_cron cleanup in `0002_plays_retention.sql`). The page shows the visitor's device ID so they can quote it in a request.
 - 2026-12-02: unbreakable rule: every prompt needs at least 6 answers (one per tier). 31 of the 75 drafted prompts (Dec 1 to 15) had fewer and were replaced with new `draft` prompts, keeping each day's positions and era mix; Dec 1 and 2 were already locked in the site cache, so their beta plays are unaffected. Enforced in `validate` (error for any status), `check-draft` and the website parser.
 - 2026-12-02: sheet statuses reduced to a dropdown of `draft`, `approved`, `denied` (`review` and `rejected` dropped). Sheet rows sorted by date, prompt, then rarity ascending; new `sort` pipeline command, also run by `ingest` and `sync`.
