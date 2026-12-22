@@ -2,7 +2,7 @@
 
 Read this file before every change or prompt in this folder. When a decision changes, update the relevant section and add a line to the decision log at the bottom.
 
-Last updated: 2026-12-02 (6-answer minimum, sheet order, status dropdown; privacy policy published)
+Last updated: 2026-12-20 (launch postponed to 29 December)
 
 ## Concept
 
@@ -82,8 +82,8 @@ Last updated: 2026-12-02 (6-answer minimum, sheet order, status dropdown; privac
 
 - Frontend: Next.js on Vercel
   - Vercel project `politicle` (Hobby plan, owned by Mirzaserez), root directory `website`, server functions in Frankfurt (`fra1`). Vercel's GitHub app can see only this repo. Live at politicle.io (politicle.vercel.app also works).
-  - Production starts at puzzle #1 = 2026-12-15. Previews start at 2026-12-01 so the team can beta-test Dec 1 to 14.
-  - Previews and production share the Supabase database. Beta plays use puzzle numbers 1 to 14, so the `plays` table is emptied on Dec 14 before launch.
+  - Production starts at puzzle #1 = 2026-12-29. Previews start at 2026-12-01 so the team can beta-test Dec 1 to 28.
+  - Previews and production share the Supabase database. Beta plays use puzzle numbers 1 to 28, so the `plays` table is emptied on Dec 28 before launch.
 - Backend: Supabase (anonymous scores in v1, auth in v1.1). Supabase stores users, plays, scores and reports, not questions.
   - Project `politicle` in its own `Politicle` organization (free plan, Central EU / Zurich). v1 schema applied.
   - New tables get no API access automatically. Each migration grants the server key (service role) only what it needs; the public key gets nothing.
@@ -122,9 +122,9 @@ Last updated: 2026-12-02 (6-answer minimum, sheet order, status dropdown; privac
 
 ## Roadmap
 
-- v1 (launch Tuesday 15 December 2026; puzzle #1 = 2026-12-15): daily game, lives, hints, results screen, share, guest stats, percentile curve, fixed modern map
-  - Buffer deadline: puzzles #1 to #14 (Dec 15 to 28, 70 prompts) approved by Dec 14
-  - Dec 14: empty the Supabase `plays` table (beta plays share puzzle numbers with launch)
+- v1 (launch Tuesday 29 December 2026; puzzle #1 = 2026-12-29): daily game, lives, hints, results screen, share, guest stats, percentile curve, fixed modern map
+  - Buffer deadline: puzzles #1 to #14 (Dec 29 to Jan 11, 70 prompts) approved by Dec 28
+  - Dec 28: empty the Supabase `plays` table (beta plays share puzzle numbers with launch)
 - v1.1: login, guest merge, leaderboard, streaks, archive, report button, era maps
 
 ## Open items
@@ -156,3 +156,4 @@ Last updated: 2026-12-02 (6-answer minimum, sheet order, status dropdown; privac
 - 2026-12-02: sheet statuses reduced to a dropdown of `draft`, `approved`, `denied` (`review` and `rejected` dropped). Sheet rows sorted by date, prompt, then rarity ascending; new `sort` pipeline command, also run by `ingest` and `sync`.
 - 2026-12-02: teammate's GitHub account is `eilknur07`, not `eilknur` (wrong name given). The invite to `eilknur` was cancelled and `eilknur07` invited with write access.
 - 2026-12-03: privacy policy widened to worldwide coverage (regional sections, joint-controller arrangement, children, security and breach notice, international transfers, no political profiling). Payments and incorporation deliberately left out until the paywall is planned; incorporation candidates are a Delaware C-Corp or a UK Ltd, to be done before charging money.
+- 2026-12-20: launch postponed from Tuesday 15 December to Tuesday 29 December 2026 (puzzle #1 = 2026-12-29). On Dec 20 politicle.io was showing "Puzzle #6 is not ready yet" (no approved puzzles). Previews keep the Dec 1 start, so Dec 15 to 28 become beta days. Buffer (Dec 29 to Jan 11) due by Dec 28, and `plays` is emptied on Dec 28.

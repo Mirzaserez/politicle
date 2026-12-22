@@ -1,8 +1,8 @@
 # Roadmap
 
-## v1 (launch Tuesday 15 December 2026)
+## v1 (launch Tuesday 29 December 2026)
 
-Buffer deadline: puzzles #1 to #14 (Dec 15 to 28, 70 prompts) approved by Dec 14.
+Buffer deadline: puzzles #1 to #14 (Dec 29 to Jan 11, 70 prompts) approved by Dec 28.
 
 | Feature | Status in this template |
 |---|---|

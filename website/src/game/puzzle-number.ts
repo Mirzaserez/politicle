@@ -5,8 +5,8 @@ const DAY_MS = 86_400_000;
 /** Earliest timezone on Earth (UTC+14). A puzzle's day has begun once it starts there. */
 const EARLIEST_OFFSET_MS = 14 * 3_600_000;
 
-/** Launch day: puzzle #1 (decided 2026-12-01, see the CLAUDE.md decision log). */
-export const DEFAULT_EPOCH = '2026-12-15';
+/** Launch day: puzzle #1 (moved to Dec 29 on 2026-12-20, see the CLAUDE.md decision log). */
+export const DEFAULT_EPOCH = '2026-12-29';
 
 export function puzzleEpoch(): string {
   return process.env.NEXT_PUBLIC_PUZZLE_EPOCH || DEFAULT_EPOCH;
